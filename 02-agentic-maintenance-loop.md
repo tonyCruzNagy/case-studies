@@ -17,6 +17,22 @@ A daily loop that runs on top of the product's own MCP server.
 3. The pull request goes through four automated reviews: risk, resilience, readability and reliability.
 4. CI labels the pull request with the verdict, and that label gates publication.
 
+```mermaid
+flowchart LR
+    S[Sentry issues] --> A[Agent]
+    A --> P[Pull request]
+    P --> R1[Risk]
+    P --> R2[Resilience]
+    P --> R3[Readability]
+    P --> R4[Reliability]
+    R1 --> L{CI label}
+    R2 --> L
+    R3 --> L
+    R4 --> L
+    L -->|pass| M[Publication]
+    L -->|fail| H[Human review]
+```
+
 ## Why it is built this way
 
 The design decision that matters is that the agent is not trusted to merge. It is trusted to propose. Four independent lenses plus a label are the gate, which means a bad fix fails at review time instead of in production. The MCP server is the same surface external clients use, so the agent has no privileged path into the codebase.

@@ -12,6 +12,14 @@ Every new source meant bespoke SQL plus normalization rules living outside the w
 
 The transformation moved into the warehouse: BigQuery with Dataform, organised in three layers. A model per source. One canonical postings table with deterministic normalization — taxonomy, lookups, deduplication. And the aggregates the product reads.
 
+```mermaid
+flowchart LR
+    S[Sources<br/>one model per board] --> V[Silver<br/>canonical postings]
+    V --> G[Gold<br/>product aggregates]
+    V -.-> L[LLM enrichment<br/>BigQuery ML]
+    L -.-> V
+```
+
 Assertions are part of the project rather than an afterthought — 254 files carry them — and CI compiles the project and dry-runs the assertions before anything merges.
 
 ## Where the LLM fits

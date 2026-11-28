@@ -20,6 +20,16 @@ Three things, in this order.
 
 First, a port with four adapters: `sim`, `mock`, `http` and `sdk`. The same service runs against a simulated robot with no configuration, against a mock, against an HTTP gateway and against the vendor SDK.
 
+```mermaid
+flowchart TB
+    C[Application core] --> P[Robot gateway port]
+    P --> S[sim]
+    P --> M[mock]
+    P --> H[http]
+    P --> D[sdk]
+    C --> O[Order scheduler<br/>priority, aging, battery]
+```
+
 Second, a MuJoCo simulation of the G1's locomotion running locally on the workstation's RTX GPU, so the pickup flows could be exercised with something that moves like the real machine instead of a static stub.
 
 Third, a contract and a test double for the ROS 2 sidecar. The navigation side belonged to the robot team, so instead of integrating, the boundary was written down and a double was deployed that behaves like the real sidecar. When the real node lands, the application does not change.
